@@ -1,0 +1,65 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1110-g18392a46)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_00000284475fbc50 .scope module, "half_adder_tb" "half_adder_tb" 2 1;
+ .timescale 0 0;
+v00000284475f9fa0_0 .var "a", 0 0;
+v00000284475fa040_0 .var "b", 0 0;
+v00000284475f6c60_0 .net "cout", 0 0, L_00000284475f7760;  1 drivers
+v00000284475f6d00_0 .net "s", 0 0, L_00000284475fbf70;  1 drivers
+S_00000284475fbde0 .scope module, "ha" "half_adder" 2 4, 3 1 0, S_00000284475fbc50;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /OUTPUT 1 "s";
+    .port_info 3 /OUTPUT 1 "cout";
+L_00000284475fbf70 .functor XOR 1, v00000284475f9fa0_0, v00000284475fa040_0, C4<0>, C4<0>;
+L_00000284475f7760 .functor AND 1, v00000284475f9fa0_0, v00000284475fa040_0, C4<1>, C4<1>;
+v00000284475f7300_0 .net "a", 0 0, v00000284475f9fa0_0;  1 drivers
+v00000284475fa2b0_0 .net "b", 0 0, v00000284475fa040_0;  1 drivers
+v00000284475fd710_0 .net "cout", 0 0, L_00000284475f7760;  alias, 1 drivers
+v00000284475f89d0_0 .net "s", 0 0, L_00000284475fbf70;  alias, 1 drivers
+    .scope S_00000284475fbc50;
+T_0 ;
+    %vpi_call 2 6 "$monitor", "at the time %d: a=%b,b=%b,s=%b,cout=%b", $time, v00000284475f9fa0_0, v00000284475fa040_0, v00000284475f6d00_0, v00000284475f6c60_0 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000284475f9fa0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000284475fa040_0, 0, 1;
+    %delay 1, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000284475f9fa0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v00000284475fa040_0, 0, 1;
+    %delay 1, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v00000284475f9fa0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000284475fa040_0, 0, 1;
+    %delay 1, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v00000284475f9fa0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v00000284475fa040_0, 0, 1;
+    %end;
+    .thread T_0;
+    .scope S_00000284475fbc50;
+T_1 ;
+    %vpi_call 2 13 "$dumpfile", "half_adder.vcd" {0 0 0};
+    %vpi_call 2 14 "$dumpvars", 32'sb00000000000000000000000000000000, S_00000284475fbc50 {0 0 0};
+    %delay 50, 0;
+    %vpi_call 2 15 "$finish" {0 0 0};
+    %end;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "half_adder_tb.v";
+    "half_adder.v";
